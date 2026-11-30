@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Lumpa Focus Cube 六面位置核对图</title>
+  <desc id="desc">同一个方体的六面展开。前面是桌宠显示屏，背面是 USB-C；顶部 25 分钟，右面 30 分钟，底部 60 分钟，左面 15 分钟。</desc>
+  <defs>
+    <linearGradient id="shell" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffaf1"/><stop offset="1" stop-color="#e6d9c9"/></linearGradient>
+    <linearGradient id="screen" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0f203a"/><stop offset="1" stop-color="#050a17"/></linearGradient>
+    <style>
+      .title { fill:#f6f7fb; font:700 43px 'Segoe UI','Microsoft YaHei',sans-serif; }
+      .subtitle { fill:#b6c7dd; font:23px 'Segoe UI','Microsoft YaHei',sans-serif; }
+      .face { fill:url(#shell); stroke:#d0c2b3; stroke-width:3; }
+      .number { fill:#6c5d57; font:700 92px 'Segoe UI',sans-serif; text-anchor:middle; dominant-baseline:middle; }
+      .caption { fill:#5f514c; font:22px 'Segoe UI','Microsoft YaHei',sans-serif; text-anchor:middle; }
+      .small { fill:#ebf3fc; font:21px 'Segoe UI','Microsoft YaHei',sans-serif; }
+      .fold { stroke:#fb9b87; stroke-width:3; stroke-dasharray:10 9; }
+    </style>
+  </defs>
+  <rect width="1600" height="1100" fill="#0a1b32"/>
+  <text x="72" y="83" class="title">同一个方体的六个面 · 位置核对</text>
+  <text x="72" y="125" class="subtitle">面位固定，不随画图视角改变：屏幕在前、USB-C 在后，四个时长面围绕前后轴。</text>
+
+  <!-- A flat six-face net. Relative positions are deterministic and mirrored in the captions. -->
+  <rect x="645" y="180" width="250" height="250" rx="18" class="face"/>
+  <text x="770" y="303" class="number">25</text>
+  <text x="770" y="400" class="caption" fill="#5f514c">顶面</text>
+
+  <rect x="355" y="470" width="250" height="250" rx="18" class="face"/>
+  <text x="480" y="593" class="number">15</text>
+  <text x="480" y="690" class="caption" fill="#5f514c">左面</text>
+
+  <rect x="645" y="470" width="250" height="250" rx="18" fill="#f5e5dc" stroke="#ff8a7b" stroke-width="4"/>
+  <rect x="665" y="490" width="210" height="210" rx="25" fill="#ef816f"/>
+  <rect x="676" y="501" width="188" height="188" rx="19" fill="url(#screen)" stroke="#080e1a" stroke-width="5"/>
+  <image x="711" y="512" width="118" height="118" style="image-rendering:pixelated" xlink:href="../../../public/assets/pixel_companions_v5/frames/dog_french_fawn_idle_0.png" href="../../../public/assets/pixel_companions_v5/frames/dog_french_fawn_idle_0.png"/>
+  <text x="770" y="666" text-anchor="middle" fill="#fff5ea" font-family="Segoe UI" font-size="34" font-weight="700">25:00</text>
+
+  <rect x="935" y="470" width="250" height="250" rx="18" class="face"/>
+  <text x="1060" y="593" class="number">30</text>
+  <text x="1060" y="690" class="caption" fill="#5f514c">右面</text>
+
+  <rect x="1225" y="470" width="250" height="250" rx="18" class="face"/>
+  <rect x="1307" y="573" width="86" height="46" rx="16" fill="#2d3036" stroke="#b6b0a8" stroke-width="4"/>
+  <rect x="1320" y="586" width="60" height="20" rx="8" fill="#07101c"/>
+  <text x="1350" y="690" class="caption" fill="#5f514c">背面 USB-C</text>
+
+  <rect x="645" y="760" width="250" height="250" rx="18" class="face"/>
+  <text x="770" y="883" class="number">60</text>
+  <text x="770" y="980" class="caption" fill="#5f514c">底面</text>
+
+  <path d="M 770 430 L 770 470 M 605 595 L 645 595 M 895 595 L 935 595 M 1185 595 L 1225 595 M 770 720 L 770 760" class="fold"/>
+  <text x="72" y="817" class="small">视角检查：</text>
+  <text x="72" y="857" class="small">正面右上 → 屏幕 + 25 + 30</text>
+  <text x="72" y="897" class="small">正面左上 → 屏幕 + 25 + 15</text>
+  <text x="72" y="937" class="small">背面右上 → USB-C + 25 + 30</text>
+  <text x="72" y="977" class="small">翻转时只有“朝上的时长面”决定计时。</text>
+  <text x="72" y="1060" fill="#92a7c0" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="17">用于核对外观渲染与交互逻辑；外壳尺寸、公差及安装结构仍需 CAD 与样机验证。</text>
+</svg>
