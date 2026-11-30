@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2100" height="1600" viewBox="0 0 2100 1600" role="img" aria-labelledby="title desc">
+  <title id="title">LUMPA Focus Cube V2 概念爆炸图逐件标注</title>
+  <desc id="desc">在用户指定的爆炸渲染图上直接标注九处可见部件，并注明哪些尺寸和料号已核实，哪些仅是概念目标。该图不是可组装的 CAD 工程图。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8f4ee}.heading{font:700 43px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#16273b}
+      .sub{font:21px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#6a7887}.warn{font:700 20px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#ad432e}
+      .card{fill:#fffaf4;fill-opacity:.97;stroke:#d9c8ba;stroke-width:2.5}.cardTitle{font:700 25px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#172b41}
+      .cardBody{font:20px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#455366}.cardStatus{font:700 19px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#bd613e}
+      .num{font:700 24px 'Segoe UI',sans-serif;fill:white;text-anchor:middle;dominant-baseline:middle}.line{fill:none;stroke:#c86f52;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+      .footer{fill:#10243a}.footerText{font:19px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#e7eef6}.footSmall{font:16px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#b9cadb}
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#5f4d40" flood-opacity=".15"/></filter>
+  </defs>
+  <rect class="bg" width="2100" height="1600"/>
+  <text x="62" y="67" class="heading">LUMPA Focus Cube V2 · 直接标在爆炸图上的零件信息</text>
+  <text x="65" y="103" class="sub">保留原图造型与相对位置；引线只用于识别画面部件，不代表真实装配顺序或已校验的零件坐标。</text>
+  <rect x="1640" y="27" width="398" height="51" rx="25" fill="#fff0e5" stroke="#d9876d" stroke-width="2"/>
+  <text x="1671" y="61" class="warn">概念渲染 · 非装配 CAD</text>
+
+  <image x="90" y="263" width="1920" height="960" preserveAspectRatio="xMidYMid meet" href="16-exploded-reference-original.png" xlink:href="16-exploded-reference-original.png"/>
+
+  <!-- Callout leader paths and target markers. Original raster is not altered. -->
+  <path class="line" d="M257 242V365L229 590"/><path class="line" d="M657 242V355L602 450"/>
+  <path class="line" d="M1054 242V368L898 552"/><path class="line" d="M1454 242V350L1133 530"/>
+  <path class="line" d="M1849 242V367L1861 468"/>
+  <path class="line" d="M320 1240V1151L1083 1049"/><path class="line" d="M827 1240V1125L1434 577"/>
+  <path class="line" d="M1333 1240V1100L1455 816"/><path class="line" d="M1838 1240V1100L1674 603"/>
+
+  <g><circle cx="229" cy="590" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="229" y="591" class="num">01</text></g>
+  <g><circle cx="602" cy="450" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="602" y="451" class="num">02</text></g>
+  <g><circle cx="898" cy="552" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="898" y="553" class="num">03</text></g>
+  <g><circle cx="1133" cy="530" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1133" y="531" class="num">04</text></g>
+  <g><circle cx="1434" cy="577" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1434" y="578" class="num">05</text></g>
+  <g><circle cx="1455" cy="816" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1455" y="817" class="num">06</text></g>
+  <g><circle cx="1674" cy="603" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1674" y="604" class="num">07</text></g>
+  <g><circle cx="1861" cy="468" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1861" y="469" class="num">08</text></g>
+  <g><circle cx="1083" cy="1049" r="21" fill="#c86f52" stroke="white" stroke-width="4"/><text x="1083" y="1050" class="num">09</text></g>
+
+  <g filter="url(#shadow)"><rect x="60" y="126" width="382" height="116" rx="15" class="card"/><rect x="461" y="126" width="382" height="116" rx="15" class="card"/><rect x="862" y="126" width="382" height="116" rx="15" class="card"/><rect x="1263" y="126" width="382" height="116" rx="15" class="card"/><rect x="1664" y="126" width="376" height="116" rx="15" class="card"/></g>
+  <text x="78" y="161" class="cardTitle">01  前视窗 / 屏幕效果</text><text x="78" y="191" class="cardBody">法斗画面是界面概念；</text><text x="78" y="219" class="cardStatus">视窗材料与固定方式待定</text>
+  <text x="479" y="161" class="cardTitle">02  主壳 / 装饰圈</text><text x="479" y="191" class="cardBody">70 mm 方体仅为外形目标；</text><text x="479" y="219" class="cardStatus">无 STEP、壁厚与公差验证</text>
+  <text x="880" y="161" class="cardTitle">03  LCD 模组</text><text x="880" y="191" class="cardBody">1.54 英寸 / 240×240 目标；</text><text x="880" y="219" class="cardStatus">屏幕料号与 FPC 尚未锁定</text>
+  <text x="1281" y="161" class="cardTitle">04  内部承载架</text><text x="1281" y="191" class="cardBody">画面展示安装意图；</text><text x="1281" y="219" class="cardStatus">筋位、干涉和固定均未验证</text>
+  <text x="1682" y="161" class="cardTitle">08  后盖 / 声孔</text><text x="1682" y="191" class="cardBody">USB-C 孔与声孔为示意；</text><text x="1682" y="219" class="cardStatus">接口对位与声腔待验证</text>
+
+  <g filter="url(#shadow)"><rect x="60" y="1240" width="485" height="205" rx="15" class="card"/><rect x="559" y="1240" width="485" height="205" rx="15" class="card"/><rect x="1058" y="1240" width="485" height="205" rx="15" class="card"/><rect x="1557" y="1240" width="483" height="205" rx="15" class="card"/></g>
+  <text x="82" y="1282" class="cardTitle">09  紧固螺钉</text><text x="82" y="1319" class="cardBody">画面画了 4 颗，仅供展示拆解；</text><text x="82" y="1350" class="cardBody">螺纹、长度与柱位均无工程图。</text><text x="82" y="1418" class="cardStatus">不能据图直接采购或装配</text>
+  <text x="581" y="1282" class="cardTitle">05  主控板 / USB-C</text><text x="581" y="1319" class="cardBody">图中 PCB 不是已完成的板；目标主控</text><text x="581" y="1350" class="cardBody">ESP32-C3-MINI-1-N4X 的模组尺寸</text><text x="581" y="1381" class="cardBody">为 13.2×16.6×2.4 mm [1]。</text><text x="581" y="1418" class="cardStatus">板框、连接器与实际走线待设计</text>
+  <text x="1080" y="1282" class="cardTitle">06  LiPo 电池</text><text x="1080" y="1319" class="cardBody">1000 mAh 是容量目标；图示电池</text><text x="1080" y="1350" class="cardBody">无制造商料号、尺寸和保护板资料。</text><text x="1080" y="1418" class="cardStatus">电池仓与固定方式不能按图生产</text>
+  <text x="1579" y="1282" class="cardTitle">07  扬声器</text><text x="1579" y="1319" class="cardBody">8 Ω / 1 W、20×30 mm 为目标配置；</text><text x="1579" y="1350" class="cardBody">图中单元没有可追溯的具体型号。</text><text x="1579" y="1418" class="cardStatus">厚度、固定孔和声腔待核实</text>
+
+  <rect x="0" y="1475" width="2100" height="125" class="footer"/>
+  <text x="64" y="1511" class="footerText">图中没有明确画出 LIS2DH12TR 姿态传感器、充电/保护/ESD 电路；不能把示意 PCB 上任意小芯片指认为这些部件。</text>
+  <text x="64" y="1543" class="footSmall">[1] Espressif ESP32-C3-MINI-1-N4X 数据手册：documentation.espressif.com/esp32-c3-mini-1_datasheet_en.html</text>
+  <text x="64" y="1572" class="footSmall">图纸等级：外观概念图 + 可追溯标注。真实装配图须先锁定料号，完成原理图、STEP、公差链及 EVT 样机验证。</text>
+</svg>

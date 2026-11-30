@@ -1,7 +1,45 @@
-# Lumpa 1.0.8 源码
+# Lumpa 1.0.19 源码
 
 本仓库包含当前 Windows 桌面端源码、网页前端、宠物动画素材、账号网关及宠物生成服务代码。
 之前的 GitHub 首页说明保留在 [docs/github-original-readme.md](docs/github-original-readme.md)。
+
+## 当前版本：1.0.19
+
+- Windows 桌面伴读、透明空白点击穿透、宠物全屏拖动和走路动作。
+- 局域网好友发现、添加好友、桌面邀请与串门；受邀后可以返回自己的房间并保持连接。
+- 右侧悬停好友栏、私聊与文件选择上传，单文件最大 10 MB。
+- 点击门后，角色从当前位置走到门边、开门并进入；空闲随机动作和短途走动，手动操作优先。
+- 24 个可选角色，包含噜噜、噜妹与科比篮球角色；五款双人游戏：五子棋、象棋、井字棋、四子连珠和黑白棋。
+
+[下载 Windows 免安装试玩版](https://github.com/kobebeanbryantex-ux/Lumpa/releases/tag/v1.0.19) · [下载本版完整源码](https://github.com/kobebeanbryantex-ux/Lumpa/archive/refs/tags/v1.0.19-source.zip)
+
+源码包含程序、联机服务、角色动作资源、生成工具与构建配置。运行时数据和依赖不在源码仓库中；首次构建请按下方步骤安装依赖并生成内置运行包。
+
+已验证 81 项自动测试、正式网页构建、本机双客户端联机和 Windows 桌面操作。Windows 直接拖入文件尚未通过实测，桌面端请点“传文件”选择上传；实体机局域网互联仍需确认防火墙与 Wi-Fi 设备隔离。完整操作见 [桌面交互试玩说明](docs/桌面交互与象棋试玩-1.0.14.md) 和 [更新日志](CHANGELOG.md)。
+
+## 1.0.17—1.0.18 角色与动作
+
+噜噜、噜妹各有走路、跑步、挥手、比心、鞠躬、跳舞；科比角色提供走路、跑步、运球、变向、定点投篮、后仰跳投、防守与庆祝。运行帧位于 `public/assets/`，参考图生成记录与图集位于 `design/`。
+
+## 1.0.16 宠物动作与双人小游戏
+
+点击自己的宠物，可通过动作按钮播放已有动作、恢复待机；房主可指挥来访宠物，动作会同步给房间内伙伴。新增四子连珠、黑白棋，接入原有好友邀请、认输、双方确认悔棋、和棋与再来一局。黑白棋支持自动跳过无合法走法的一方及终局计分。
+
+## 1.0.15 乐园宠物显示修复
+
+修复进入乐园或点击背景后宠物被遮挡，保留独立宠物窗口的全屏拖动。进入完整乐园时自身宠物自动归位；清理访客旧可见状态，并在窗口同步失败时显示页面备用宠物。详见 [更新日志](CHANGELOG.md)。
+
+## 1.0.14 桌面穿透、双宠物拖动与象棋协商
+
+Windows 桌面窗口按宠物和家具的实际可见轮廓接收鼠标，透明空白不再覆盖底层页面。桌面收起常驻按钮，点击/右键角色打开菜单，点击门邀请好友或串门；家具改为暖木与奶油绿配色，增加长椅和储物柜。象棋增加双方确认悔棋、协商和棋、认输确认与再来一局；将军仅提醒。详见 [桌面交互与象棋试玩](docs/桌面交互与象棋试玩-1.0.14.md)。
+
+## 1.0.13 附近的人
+
+桌面端自动上线并发现局域网在线用户，点击昵称/宠物卡片即可连接并加好友，无需普通用户填写服务地址。好友与游戏面板采用浅色半透明布局，三款游戏使用双列卡片。详见 [附近的人与局域网试玩](docs/附近的人与局域网试玩-1.0.13.md)。
+
+## 1.0.12 稳定性修复
+
+恢复主界面工位伴读原页面，另设桌面乐园按钮；修复宠物换装同步、隐藏窗口重开、收回桌边和全屏拖动状态。原生回归覆盖主界面/乐园反复切换、刷新、真实鼠标拖动和局域网邀请。给朋友使用 Windows x64 完整安装包，缺少 WebView2 时按引导联网安装。详见 [稳定性修复与试玩说明](docs/稳定性修复与试玩-1.0.12.md)。云端检查状态以 Actions 为准，草稿分支尚未合并。
 
 ## 自定义宠物生成器：英文版（2026-10-10）
 
@@ -11,7 +49,7 @@
 - 网站目前仍是演示原型，未连接真实图像生成、支付或下载。价格保留CNY示例；网站访问权限沿用原配置，尚未作为公开商业服务上线。
 - 本次不修改桌面端版本号，不重新生成Windows安装包。后端源码更新不代表已部署远程推理服务。
 
-## 当前版本：1.0.8
+## 1.0.8 动作更新（历史记录）
 
 - 默认宠物为黄色（奶油）法斗；当前验收配置开放全部20种宠物，不代表商业版最终解锁规则。
 - 黄色法斗新增坐下、摇尾、歪头和哈欠，共16张专属动作帧；加入自主行为与点击互动，双击可坐下。
@@ -21,20 +59,21 @@
 
 ### 开发和打包
 
-在项目根目录执行（Windows、Node.js 22+、Rust stable、WebView2）：
+在项目根目录执行。Windows x64 开发环境需要 Node.js 24.16.0、Rust stable、MSVC C++ Build Tools、Windows SDK 和 WebView2。
 
 ```powershell
 npm ci
+npm test
+npm run desktop:prepare
+npm run tauri:dev
+# desktop:prepare 生成 dist 和 src-tauri/social-runtime.zip，首次运行桌面端前必须执行。
+
+# 仅预览网页时可以单独运行：
 npm run web:dev
 # 默认网页入口：http://127.0.0.1:4173/
 # 动作预览：http://127.0.0.1:4173/french-bulldog-preview.html
 
-npm test
-npm run web:verify
-npm run tauri:dev
-
-# 内部验收安装包：RC命令不自动构建前端，必须先执行web:verify。
-npm run web:verify
+# 内部验收安装包：RC命令会构建前端与内置局域网运行包。
 npm run tauri:build:rc
 ```
 
@@ -81,7 +120,7 @@ Lumpa 是 Windows 桌面宠物应用。1.0 将桌面端、账号网关、本地�
 
 ## 本地开发
 
-要求 Windows、Node.js 22、Rust stable 和 WebView2。
+要求 Windows x64、Node.js 24.16.0（与内置运行包版本一致）、Rust stable 和 WebView2。
 
 ~~~powershell
 npm ci
@@ -177,3 +216,8 @@ cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --manifest-path src-tauri/Cargo.toml --all-targets
 ~~~
+
+
+### 1.0.11 LAN desktop preview
+
+The current preview adds offline rooms, native desktop dragging, friend codes and desktop invitations, a bundled Windows LAN host, and Xiangqi. See [the two-computer trial guide](docs/局域网双人试玩-1.0.11.md). Use Node v24.16.0 and run `npm run desktop:prepare` before native compilation. The generated runtime ZIP and user data are excluded from source control.

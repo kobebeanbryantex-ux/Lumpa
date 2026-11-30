@@ -1,1 +1,1 @@
-{"default":{"identifier":"default","description":"Default permissions for the rabbit desktop pet window.","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open","dialog:allow-save","notification:default"]}}
+{"default":{"identifier":"default","description":"Default permissions for the rabbit desktop pet window.","local":true,"windows":["main","social","friend-rail","park-pet","park-guest-*"],"permissions":["core:default","dialog:allow-open","dialog:allow-save","notification:default"]}}

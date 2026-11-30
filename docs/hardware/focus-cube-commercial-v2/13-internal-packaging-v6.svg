@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Lumpa Focus Cube V2 内部占位与接口方向</title>
+  <desc id="desc">70毫米方体的俯视和侧剖示意，前侧屏幕，主板平放并延伸至后侧USB-C孔，电池置于主板下方，扬声器靠近后盖声孔。</desc>
+  <defs>
+    <style>
+      .title{font:700 42px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#eff5fc}
+      .sub{font:22px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#a9bdd6}
+      .panel{fill:#102640;stroke:#375b7c;stroke-width:2}
+      .shell{fill:#f7f0e6;stroke:#cfc2b3;stroke-width:6}
+      .pcb{fill:#237a58;stroke:#104d38;stroke-width:4}
+      .battery{fill:#c9d0d7;stroke:#758395;stroke-width:3}
+      .screen{fill:#0a172a;stroke:#ed8175;stroke-width:5}
+      .speaker{fill:#222c37;stroke:#647084;stroke-width:3}
+      .inside{fill:#f6f9fd;font:19px 'Segoe UI','Microsoft YaHei',sans-serif}
+      .insideDark{fill:#263546;font:19px 'Segoe UI','Microsoft YaHei',sans-serif}
+      .tag{fill:#d7e7f9;font:21px 'Segoe UI','Microsoft YaHei',sans-serif}
+      .hint{fill:#edaf9e;font:18px 'Segoe UI','Microsoft YaHei',sans-serif}
+      .axis{stroke:#eb8b78;stroke-width:3;stroke-dasharray:12 10}
+    </style>
+  </defs>
+  <rect width="1600" height="1100" fill="#081a2e"/>
+  <text x="70" y="83" class="title">内部占位与接口方向 · V2 结构逻辑</text>
+  <text x="70" y="125" class="sub">70 × 70 × 70 mm 方案，下面的方框按名义外形比例绘制；细部孔位与线束仍须在 CAD 和样机中验证。</text>
+
+  <rect x="54" y="170" width="730" height="680" rx="22" class="panel"/>
+  <text x="86" y="218" class="tag">俯视（移除上壳）</text>
+  <text x="100" y="267" class="tag">前 / 屏幕 ↑</text>
+  <rect x="170" y="292" width="420" height="420" rx="36" class="shell"/>
+  <rect x="255" y="304" width="250" height="18" rx="5" class="screen"/>
+  <text x="380" y="357" text-anchor="middle" class="insideDark">LCD 与前窗</text>
+  <rect x="245" y="405" width="270" height="270" rx="10" class="pcb"/>
+  <text x="380" y="471" text-anchor="middle" class="inside">45 × 45 mm PCB</text>
+  <text x="380" y="501" text-anchor="middle" class="inside">ESP32-C3 + 姿态芯片</text>
+  <path d="M 300 606 L 460 606" class="axis"/>
+  <text x="380" y="638" text-anchor="middle" class="inside">电池位于 PCB 下层</text>
+  <rect x="350" y="678" width="60" height="23" rx="8" fill="#161f29" stroke="#f0b1a2" stroke-width="3"/>
+  <text x="380" y="754" text-anchor="middle" class="tag">后 / USB-C ↓</text>
+  <text x="205" y="810" class="hint">PCB 应延伸到后侧端口：避免悬空、够不到后盖的 USB-C。</text>
+
+  <rect x="816" y="170" width="730" height="680" rx="22" class="panel"/>
+  <text x="848" y="218" class="tag">侧剖（沿前后轴）</text>
+  <text x="863" y="267" class="tag">前 / 屏幕 ←</text>
+  <rect x="924" y="292" width="420" height="420" rx="36" class="shell"/>
+  <rect x="935" y="412" width="15" height="195" rx="4" class="screen"/>
+  <text x="969" y="398" class="hint">前窗 + LCD</text>
+  <rect x="1014" y="430" width="270" height="10" rx="4" class="pcb"/>
+  <text x="1149" y="413" text-anchor="middle" class="insideDark">主板：前后方向约 45 mm</text>
+  <rect x="1030" y="496" width="240" height="36" rx="9" class="battery"/>
+  <text x="1150" y="522" text-anchor="middle" fill="#263546" font-family="Segoe UI" font-size="18">1000 mAh / ~6 mm 厚</text>
+  <rect x="1292" y="569" width="28" height="111" rx="8" class="speaker"/>
+  <text x="1240" y="675" text-anchor="end" class="insideDark">扬声器</text>
+  <rect x="1283" y="372" width="52" height="25" rx="7" fill="#182632" stroke="#ed8175" stroke-width="3"/>
+  <text x="1235" y="370" text-anchor="end" class="hint">主板 USB-C → 后盖孔</text>
+  <text x="1330" y="754" text-anchor="middle" class="tag">后 / USB-C →</text>
+  <text x="854" y="810" class="hint">电池独立软垫仓；扬声器在后侧声孔内侧；天线周围避开金属。</text>
+
+  <rect x="54" y="886" width="1492" height="153" rx="20" fill="#102640" stroke="#375b7c" stroke-width="2"/>
+  <text x="88" y="933" class="tag">图纸边界</text>
+  <text x="88" y="973" class="sub">主板、显示、电池和扬声器在同一 70 mm 壳体内的布局逻辑可以从本图核对。</text>
+  <text x="88" y="1009" class="sub">必须锁定真实屏幕、电芯、USB-C 连接器和 FPC 图纸后，才能出 STEP、2D 公差图、Gerber 与装配治具。</text>
+</svg>

@@ -1,3 +1,5 @@
+import { BASKETBALL_MODEL_READY, isBasketballPlayer } from "./basketball-catalog.js";
+import { isRasterPet, rasterAction, rasterFrame, rasterFrameCount, rasterAssetRoot, rasterGround } from "./raster-catalog.js";
 /**
  * ☕ Lumpa 桌面工位伴读 · 专注同桌 & 像素萌宠浮窗系统 (Focus Companion Engine)
  * 基于独立像素艺术切片资产（20 款完整透明模型）
@@ -13,6 +15,9 @@
 // =========================================================================
 
 export const PET_ARCHETYPES = {
+  ...(BASKETBALL_MODEL_READY ? {player_kobe: {id:"player_kobe",name:"科比 · 24号",baseColor:"#fdb927",species:"human",desc:"黄色24号球衣的写实篮球伙伴，支持运球、变向、投篮、后仰、传球和防守动作。",unlocked:true,sprite:"assets/kobe_reference_v1/frames/player_kobe_idle_0.png",pose:"idle"}} : {}),
+  capy_lulu: {id:"capy_lulu",name:"噜噜",baseColor:"#ffce43",species:"capybara",desc:"头顶小橘子、橘色短裤和绿色斜挎包的圆润水豚。支持走路、跑步、挥手与比心。",unlocked:true,sprite:"assets/capy_reference_v2/frames/capy_lulu_idle_0.png",pose:"idle"},
+  capy_lumei: {id:"capy_lumei",name:"噜妹",baseColor:"#ffce43",species:"capybara",desc:"奶油色头巾、粉色连体衣与小芽头饰，带着温柔微笑的水豚伙伴。",unlocked:true,sprite:"assets/capy_reference_v2/frames/capy_lumei_idle_0.png",pose:"idle"},
   cat_white: {
     id: "cat_white",
     name: "纯白棉棉",
@@ -228,7 +233,7 @@ export const PET_ARCHETYPES = {
 // `unlocked` 是早期界面留下的静态元数据；真正存档仍由
 // FocusEngine.unlockedItems 管理。保持两者语义一致，避免外部读取时误判。
 Object.values(PET_ARCHETYPES).forEach((pet) => {
-  pet.unlocked = pet.id === "cat_white";
+  pet.unlocked = pet.id === "cat_white" || isRasterPet(pet.id);
 });
 
 // 关节绘制版角色外观。所有角色都由独立的头、躯干、四肢、耳朵与尾巴
@@ -458,7 +463,7 @@ const DEFAULT_AUDIO_KEYS = Object.freeze({
 export class CatAudioSynthesizer {
   constructor(petId = "cat_white") {
     this.ctx = null;
-    this.petId = PET_AUDIO_PROFILES[petId] ? petId : "cat_white";
+    this.petId = isRasterPet(petId) || PET_AUDIO_PROFILES[petId] ? petId : "cat_white";
     this.customAudioCache = new Map();
     this.activeAudio = new Set();
     this.currentVoice = null;
@@ -497,7 +502,7 @@ export class CatAudioSynthesizer {
   }
 
   setPet(petId) {
-    this.petId = PET_AUDIO_PROFILES[petId] ? petId : "cat_white";
+    this.petId = isRasterPet(petId) || PET_AUDIO_PROFILES[petId] ? petId : "cat_white";
   }
 
   get profile() {
@@ -520,6 +525,7 @@ export class CatAudioSynthesizer {
   }
 
   getAudioCandidates(type) {
+    if(isRasterPet(this.petId))return [];
     const animalKind = PET_AUDIO_KIND[this.petId] || "cat";
     const sourcePool = PET_AUDIO_CANDIDATES[animalKind]?.[type] || [];
     const catFallbacks = animalKind === "cat" || animalKind === "dog" ? [] : (PET_AUDIO_CANDIDATES.cat[type] || []);
@@ -532,6 +538,7 @@ export class CatAudioSynthesizer {
   }
 
   async playMeow(type = "gentle", options = {}) {
+    if (isBasketballPlayer(this.petId)) return false;
     if (this.isMuted) return false;
     // jsdom exposes an Audio element but deliberately does not implement media
     // playback.  Skip it in unit tests instead of producing misleading errors.
@@ -723,6 +730,7 @@ export function getPetSpriteImage(petId) {
 }
 
 export function mapPetIdToArchetype(petId) {
+  if (isRasterPet(petId)) return petId;
   if (!petId) return "cat_white";
   const id = petId.toLowerCase();
   if (id.includes("ginger") || id.includes("orange") || id.includes("blush")) return "cat_ginger";
@@ -797,6 +805,12 @@ const PIXEL_V3_ACTION_ALIASES = Object.freeze({
 });
 
 export function getPetActionFrameImage(petId, action, frameIdx = 0) {
+  if(isRasterPet(petId)){
+    const clip=rasterAction(petId,action),frame=clip==="idle"?0:Math.max(0,Math.floor(frameIdx||0))%rasterFrameCount(petId),key=`raster-v3:${petId}:${clip}:${frame}`;
+    if(spriteImageCache.has(key))return spriteImageCache.get(key);
+    const image=new Image();image.__lumpaSmooth=true;image.src=`assets/${rasterAssetRoot(petId)}/frames/${petId}_${clip}_${frame}.png`;
+    image.onerror=()=>{image.onerror=null;image.src=`assets/${rasterAssetRoot(petId)}/frames/${petId}_idle_0.png`;};spriteImageCache.set(key,image);return image;
+  }
   const archetype = PIXEL_COMPANION_SET.has(petId) ? petId : "cat_white";
   if (archetype === "dog_corgi_golden") {
     const resolved = Object.hasOwn(CORGI_FRAME_COUNTS, action) ? action : PIXEL_V3_ACTION_ALIASES[action] || "idle";
@@ -863,6 +877,7 @@ export const PIXEL_V4_TRANSITION_FRAME_COUNTS = Object.freeze({
 export const CORGI_TRANSITION_COUNTS = Object.freeze({ ...PIXEL_V4_TRANSITION_FRAME_COUNTS, ...FAWN_TRANSITION_COUNTS });
 
 export function getPetTransitionFrameImage(petId, action, frameIdx = 0) {
+  if(isRasterPet(petId))return getPetActionFrameImage(petId,action.replace("_end",""),frameIdx);
   const archetype = PIXEL_COMPANION_SET.has(petId) ? petId : "cat_white";
   if (archetype === "dog_corgi_golden") {
     const clip = Object.hasOwn(CORGI_TRANSITION_COUNTS, action) ? action : "recover";
@@ -1451,6 +1466,10 @@ export class FocusEngine {
     this.renderLoop = this.renderLoop.bind(this);
     this.animFrameId = null;
 
+    // The small desktop scene renders only idle/walk frames. Do not decode
+    // every pet's full animation pack in each additional window.
+    if (options.preload === false) return;
+
     // 预热全部宠物的待机帧和起步补间帧。
     Object.keys(PET_ARCHETYPES).forEach(id => {
       getPetActionFrameImage(id, "idle", 0);
@@ -1526,6 +1545,7 @@ export class FocusEngine {
   // 换上角色时播放其标志性入场动作。它们共享自然关节动作库，但每一款
   // 都有与原设定相符的默认表演，而不是所有模型只换一层颜色。
   triggerSignatureAction(petId = this.equipped.petId) {
+    if(isBasketballPlayer(petId)){this.manualActionLock=Date.now()+3200;this.setAction("dribble",3200);return "dribble";}
     const signature = COMPANION_RIG_STYLES[petId]?.signature || "look";
     this.manualActionLock = Date.now() + 2600;
     if (signature === "walk") {
@@ -1957,7 +1977,7 @@ export class FocusEngine {
     this.lastSwitchTime = now;
 
     // 摸鱼判定：包含游戏、视频、社交网页与软件
-    const isDistraction = category === "game" || 
+    const isDistraction = category === "game" ||
       /bilibili|douyin|weibo|steam|youtube|game|twitter|x\.com|tiktok|taptap|epicgames/i.test(combined);
 
     if (isDistraction) {
@@ -1974,7 +1994,7 @@ export class FocusEngine {
     }
 
     // 生产力工具判定：代码、文档、办公
-    const isProductive = category === "tool" || 
+    const isProductive = category === "tool" ||
       /code|cursor|word|excel|idea|pycharm|notes|terminal|github|feishu|notion|wps/i.test(combined);
 
     if (isProductive) {
@@ -1998,6 +2018,9 @@ export class FocusEngine {
   startDangle() {
     this.isDangling = true;
     this.isLanding = false;
+    if (isRasterPet(this.equipped.petId)) {
+      this.isGroundJumping=false;this.isClimbing=false;this.isJumpingDown=false;this.isClimbingCatTree=false;this.isJumpingDownTree=false;this.isStretching=false;this.petY=0;this.setAction("walk",0);return;
+    }
     if (REFINED_DOG_IDS.has(this.equipped.petId)) {
       this.isGroundJumping = false;
       this.isClimbing = false;
@@ -2020,6 +2043,7 @@ export class FocusEngine {
   endDangle() {
     if (!this.isDangling) return;
     this.isDangling = false;
+    if(isRasterPet(this.equipped.petId)){this.isLanding=false;this.petY=0;this.setAction("idle",0);return;}
     this.isLanding = true;
     this.landingProgress = 1.0;
     this.setAction(REFINED_DOG_IDS.has(this.equipped.petId) ? "rest" : "land", 900);
@@ -2197,6 +2221,11 @@ export class FocusEngine {
     if (this.isClimbing || this.isJumpingDown || this.isDangling || this.isStretching || this.isClimbingCatTree || this.isJumpingDownTree) return;
     this.lastAutonomousActionTime = Date.now();
 
+    if(isBasketballPlayer(this.equipped.petId)){
+      const choices=["idle","dribble","crossover","defend","celebrate"];
+      this.setAction(choices[Math.floor(Math.random()*choices.length)],2800);return;
+    }
+
     // The fawn Frenchie has its own extra poses; never inject them into the
     // other nineteen companions' action graphs.
     if (REFINED_DOG_IDS.has(this.equipped.petId) && Math.random() < 0.48) {
@@ -2261,6 +2290,9 @@ export class FocusEngine {
 
   setAction(action, duration = 0) {
     const previous = this.currentAction || "idle";
+    if(isRasterPet(this.equipped.petId)){
+      this.previousAction=previous;this.currentAction=rasterAction(this.equipped.petId,action);this.actionStartTime=Date.now();this.actionFrame=0;this.actionFrameDelay=0;this.actionDuration=duration;this.visualTransition=null;this.lastAutonomousActionTime=Date.now();return;
+    }
     const isRefinedDog = REFINED_DOG_IDS.has(this.equipped.petId);
     if (isRefinedDog && action === "idle" && ["walk", "run", "sniff", "bow", "land", "rest", ...FAWN_DAILY_ACTIONS].includes(previous)) action = "rest";
     let clip = null;
@@ -2481,6 +2513,7 @@ export class FocusEngine {
 
     // 5. 如果处于被鼠标拎起状态
     if (this.isDangling) {
+      if(isRasterPet(this.equipped.petId)){this.currentAction="walk";this.actionFrame=rasterFrame(this.equipped.petId,"walk",now-this.actionStartTime);return;}
       if (REFINED_DOG_IDS.has(this.equipped.petId)) {
         this.currentAction = "run";
         this.actionFrame = Math.floor((now - this.actionStartTime) / 65) % (this.equipped.petId === "dog_corgi_golden" ? CORGI_FRAME_COUNTS.run : FAWN_FRENCHIE_FRAME_COUNTS.run);
@@ -2545,6 +2578,7 @@ export class FocusEngine {
     }
 
     // 8. 定格动画帧节奏分频器 (Stop-Motion Frame Stepper)
+    if(isRasterPet(this.equipped.petId)){this.actionFrame=rasterFrame(this.equipped.petId,this.currentAction,now-this.actionStartTime,this.actionDuration||2400);return;}
     const isRefinedDog = REFINED_DOG_IDS.has(this.equipped.petId);
     const poseClock = isRefinedDog ? Math.max(0, now - this.actionStartTime - this.actionFrameDelay) : now;
     if (this.currentAction === "walk") {
@@ -3398,13 +3432,13 @@ export class FocusEngine {
     this.lastReadyPetFrame = { petId: pet.id, img };
 
     ctx.save();
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = isRasterPet(pet.id);
     ctx.translate(
       Math.round(cx + this.walkOffset),
       Math.round(cy + this.petY),
     );
 
-    if (this.isDangling && !REFINED_DOG_IDS.has(pet.id)) {
+    if (this.isDangling && !REFINED_DOG_IDS.has(pet.id) && !isRasterPet(pet.id)) {
       ctx.rotate(Math.sin(this.frameCount * 0.1) * 0.06);
     } else if (this.tiltEffect > 0) {
       ctx.rotate((this.facing >= 0 ? 1 : -1) * 0.10);
@@ -3412,12 +3446,12 @@ export class FocusEngine {
       ctx.rotate(Math.sin(this.shakeEffect * 1.5) * 0.08);
     }
 
-    ctx.scale(this.facing >= 0 ? 1 : -1, 1);
-    const targetSize = 170 * this.getPetGrowthInfo(pet.id).scale;
+    ctx.scale(isBasketballPlayer(pet.id) || this.facing >= 0 ? 1 : -1, 1);
+    const targetSize = (pet.id === "player_kobe" ? 230 : 170) * this.getPetGrowthInfo(pet.id).scale;
     ctx.drawImage(
       img,
       -targetSize / 2,
-      -targetSize * (232 / 256),
+      -targetSize * (isRasterPet(pet.id) ? rasterGround(pet.id) : 232 / 256),
       targetSize,
       targetSize,
     );
