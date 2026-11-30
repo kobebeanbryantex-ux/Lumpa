@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2400" height="1900" viewBox="0 0 2400 1900" role="img" aria-labelledby="title desc">
+  <title id="title">LUMPA Focus Cube V2 九件独立写实概念图</title>
+  <desc id="desc">九张独立图片的缩略总览。所有图像都是视觉概念，非实物照片或可组装工程零件。</desc>
+  <defs><style>
+    .bg{fill:#f5f0e9}.card{fill:#fffaf5;stroke:#dccfc3;stroke-width:3}.title{font:700 52px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#14283f}.note{font:25px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#9a4a33}.item{font:700 32px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#14283f}.state{font:23px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#a85e45}
+  </style></defs>
+  <rect width="2400" height="1900" class="bg"/>
+  <text x="62" y="66" class="title">LUMPA Focus Cube V2 · 九件单独展示</text>
+  <text x="64" y="105" class="note">写实概念渲染 · 非零件实拍 · 未选型部分不能据图采购或装配</text>
+
+  <g transform="translate(60 142)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">01  前视窗</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="01-front-window-concept.png" xlink:href="01-front-window-concept.png"/><text x="24" y="505" class="state">外观与显示效果概念</text></g>
+  <g transform="translate(835 142)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">02  主壳与装饰圈</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="02-outer-shell-concept-v2.png" xlink:href="02-outer-shell-concept-v2.png"/><text x="24" y="505" class="state">70 mm 为目标；无结构 CAD</text></g>
+  <g transform="translate(1610 142)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">03  LCD 模组</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="03-lcd-concept.png" xlink:href="03-lcd-concept.png"/><text x="24" y="505" class="state">屏厂料号与 FPC 未定</text></g>
+
+  <g transform="translate(60 725)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">04  内部承载架</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="04-carrier-concept.png" xlink:href="04-carrier-concept.png"/><text x="24" y="505" class="state">安装结构未经验证</text></g>
+  <g transform="translate(835 725)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">05  主控 PCB</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="05-pcb-concept.png" xlink:href="05-pcb-concept.png"/><text x="24" y="505" class="state">外观概念；原理图与板框未定</text></g>
+  <g transform="translate(1610 725)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">06  LiPo 电池</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="06-battery-concept.png" xlink:href="06-battery-concept.png"/><text x="24" y="505" class="state">目标 1000 mAh；型号未定</text></g>
+
+  <g transform="translate(60 1308)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">07  扬声器</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="07-speaker-concept.png" xlink:href="07-speaker-concept.png"/><text x="24" y="505" class="state">8 Ω / 1 W 目标；型号未定</text></g>
+  <g transform="translate(835 1308)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">08  后盖与声孔</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="08-rear-cover-concept.png" xlink:href="08-rear-cover-concept.png"/><text x="24" y="505" class="state">接口孔位与声腔未验证</text></g>
+  <g transform="translate(1610 1308)"><rect width="730" height="530" rx="18" class="card"/><text x="24" y="45" class="item">09  紧固螺钉</text><image x="16" y="60" width="698" height="410" preserveAspectRatio="xMidYMid meet" href="09-screws-concept.png" xlink:href="09-screws-concept.png"/><text x="24" y="505" class="state">数量 / 螺纹 / 长度未定</text></g>
+</svg>
