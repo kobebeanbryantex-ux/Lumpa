@@ -3,6 +3,8 @@
 版本：V1 原型定义（2026-09-18）  
 目标：验证“转动实体方块选择番茄钟时长、正面显示宠物、BLE 同步桌面应用”的可行性。
 
+配套的可采购零件、接线与装配顺序见 [`parts-and-assembly-guide.md`](./parts-and-assembly-guide.md)，翻面交互的正确表达见 [`focus-cube-orientation.svg`](./focus-cube-orientation.svg)。
+
 ## 1. 先说明原概念图中哪些不能当真
 
 原图可以作为外观方向，但不能作为制造依据：
