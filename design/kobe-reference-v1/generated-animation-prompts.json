@@ -1,0 +1,77 @@
+{
+  "version": "1.0.18",
+  "date": "2026-11-21",
+  "method": "Built-in image_gen; user reference -> transparent rendered character and action atlases. No downloaded online character models or paid assets.",
+  "status": "Generated, integrated and validated: 75 unit tests, alpha-frame checks, two-client LAN, Windows physical walking drags, park transitions and visitor actions",
+  "actions": [
+    "walk",
+    "run",
+    "dribble",
+    "crossover",
+    "shoot",
+    "fadeaway",
+    "defend",
+    "celebrate"
+  ],
+  "runtimeFrames": 129,
+  "sourceActionKeyposes": 120,
+  "walking": {
+    "sourceKeyposes": 8,
+    "runtimeFrames": 16,
+    "method": "adjacent alpha-preserving interpolation"
+  },
+  "size": 512,
+  "format": "RGBA PNG",
+  "prompts": [
+    {
+      "action": "dribble",
+      "prompt": "根据用户提供的科比人物参考图，制作桌面角色使用的运球动作图集。保留参考图中的科比面部、正常成年人体比例、黄色湖人24号球衣、短裤和黑绿高帮鞋，保持写实3D渲染质感。图集为4列4行，共16个按从左到右、从上到下排列的连续动作帧：微微屈膝，右手向下拍一颗橙色篮球，球落到脚边地面，再自然反弹回手边，完成连续原地运球。所有帧固定相机、光线、人物大小和脚底基线，身体、双手、鞋和篮球均完整显示，帧间留透明空隙。背景透明，不要文字、格线、场景或水印。只表现正常篮球训练动作。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-5ec548f2-fac6-46d7-a44a-3caaea6480c4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "shoot-ready",
+      "prompt": "以附图科比为人物参考，生成一张写实3D风格的全身篮球动作素材：科比穿同样的黄色湖人24号球衣、短裤和黑绿高帮鞋，双手持橙色篮球举到额头前，微微屈膝，准备投篮。保持参考图的人脸、自然成年运动员身体比例和细腻皮肤及布料质感。单个人物，头、双手、篮球和鞋子全部完整入画，固定正前略偏右视角，柔和均匀照明，透明背景，无场景、地板、文字或水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-fb6590da-b0fd-48ab-96f5-d3894d5819ef.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "run",
+      "prompt": "根据用户提供的科比人物参考图，制作写实桌面角色动作图集。保留图中的科比面部、自然成年运动员比例、黄色湖人24号球衣、同款短裤和黑绿高帮鞋；面部、球衣数字、材质和光线保持一致。画面为4列4行，共16个连续动作帧，从左到右、从上到下排列。动作：自然原地慢跑循环：两腿交替抬膝、后脚抬跟，双臂屈肘反向摆动，无篮球。起伏轻微，第一帧和最后一帧能接上。 固定正前略偏右视角，所有帧人物尺寸一致，地面基准线固定，完整全身及手中或空中的篮球都留在各自单元格内，预留上方投篮空间，帧间透明留白。高分辨率2048×2048，写实3D渲染风格。背景透明，无场景、文字、格线、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-4ddfcbef-aa19-492e-8e77-4efac6f044e8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "shoot",
+      "prompt": "根据用户提供的科比人物参考图，制作写实桌面角色动作图集。保留图中的科比面部、自然成年运动员比例、黄色湖人24号球衣、同款短裤和黑绿高帮鞋；面部、球衣数字、材质和光线保持一致。画面为4列4行，共16个连续动作帧，从左到右、从上到下排列。动作：完整的原地投篮动作：先双手持一颗橙色篮球在腰前，屈膝蓄力，举球至额前，双腿蹬伸、轻微起跳，右手伸臂拨腕出球，左手自然离球，球向右上方抛出，落地屈膝缓冲，最后放下双手恢复站姿。每帧最多一颗球，空中球轨迹连续，球不要粘在手上。 固定正前略偏右视角，所有帧人物尺寸一致，地面基准线固定，完整全身及手中或空中的篮球都留在各自单元格内，预留上方投篮空间，帧间透明留白。高分辨率2048×2048，写实3D渲染风格。背景透明，无场景、文字、格线、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-9ed50789-638c-4786-b327-d4a15ca5994b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "fadeaway",
+      "prompt": "根据用户提供的科比人物参考图，制作写实桌面角色动作图集。保留图中的科比面部、自然成年运动员比例、黄色湖人24号球衣、同款短裤和黑绿高帮鞋；面部、球衣数字、材质和光线保持一致。画面为4列4行，共16个连续动作帧，从左到右、从上到下排列。动作：完整后仰跳投：从双手持一颗橙色篮球的准备姿态开始，微微侧身、屈膝，向后上方轻跳并轻微后仰，右手举球伸臂拨腕将球投向右上方，保持短暂随挥，再双脚落地缓冲、恢复站姿。每帧最多一颗球，躯干不要过度后折；起跳和落地动作自然。 固定正前略偏右视角，所有帧人物尺寸一致，地面基准线固定，完整全身及手中或空中的篮球都留在各自单元格内，预留上方投篮空间，帧间透明留白。高分辨率2048×2048，写实3D渲染风格。背景透明，无场景、文字、格线、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-14b4de5e-023f-4e22-8f06-75ec2fa08180.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "fadeaway_clean",
+      "prompt": "对这张科比后仰投篮动作图集只做背景移除。保持全部16个人物姿势、篮球、面部、球衣、鞋子、每帧排列和人物大小不变。彻底移除所有灰色和白色背景、光晕和人物背后的半透明色块，连手臂与身体之间、双腿之间的空隙也要透明。只保留科比人物和篮球的清晰轮廓，输出真正带透明alpha的4列4行图集。不要添加背景或修改动作。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-6462ab45-0fef-46d8-b39e-c6560c6696fa.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "crossover",
+      "prompt": "参考附图制作科比的写实桌面角色动作图集，4列4行共16帧，依次从左到右、从上到下排列。人物仍是科比，黄色湖人24号球衣、短裤、黑绿高帮鞋与参考图相同，自然成年运动员身体比例，面部和服装细节保持稳定。动作内容：原地交叉运球循环：略屈膝、左右转移重心，右手将一颗橙色篮球拍向双脚中间，球触地反弹到左手，随后反向运回右手。球与手交接连贯，始终只有一颗球，双脚贴地，第一帧与最后一帧能衔接。 固定正前略偏右视角、人物尺寸、光线和脚底基准，完整全身及篮球不裁切，单元格之间留透明空白，精细皮肤和衣服纹理，写实3D渲染风格。透明背景，无场景、格线、标题、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-0bd61540-5ebd-4671-8bea-30d2c163de9b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "defend",
+      "prompt": "参考附图制作科比的写实桌面角色动作图集，4列4行共16帧，依次从左到右、从上到下排列。人物仍是科比，黄色湖人24号球衣、短裤、黑绿高帮鞋与参考图相同，自然成年运动员身体比例，面部和服装细节保持稳定。动作内容：篮球防守滑步循环：从略微屈膝、双臂打开的防守姿势开始，小幅向左移动重心再向右回位，脚步交替滑移，不交叉绊腿，无篮球。第一帧与最后一帧能衔接，身体重心稳定。 固定正前略偏右视角、人物尺寸、光线和脚底基准，完整全身及篮球不裁切，单元格之间留透明空白，精细皮肤和衣服纹理，写实3D渲染风格。透明背景，无场景、格线、标题、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-0e4d0532-88aa-45f6-a34e-723af8da7252.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "celebrate",
+      "prompt": "参考附图制作科比的写实桌面角色动作图集，4列4行共16帧，依次从左到右、从上到下排列。人物仍是科比，黄色湖人24号球衣、短裤、黑绿高帮鞋与参考图相同，自然成年运动员身体比例，面部和服装细节保持稳定。动作内容：自然进球庆祝：从放松站立开始，一只手握拳向胸前收回，微笑，随后举手向观众挥手致意，再自然放下手臂，恢复站姿。脚底固定，无篮球，不要新增人物、物品或文字。 固定正前略偏右视角、人物尺寸、光线和脚底基准，完整全身及篮球不裁切，单元格之间留透明空白，精细皮肤和衣服纹理，写实3D渲染风格。透明背景，无场景、格线、标题、水印。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-88e0cc4d-4194-4658-a1ee-61e118be486a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    {
+      "action": "walk8",
+      "prompt": "以用户附图中的科比为参考，绘制一张用于桌面角色的写实行走关键姿势图。两列四行，共八个全身姿势，从左到右、从上到下顺序，表现轻松走路一个循环：左脚迈出、重心过渡、右脚经过、右脚迈出、再过渡回左脚；双臂自然反向摆动。不是跑步，不持篮球。科比的脸、黄色湖人24号球衣、短裤和黑绿高帮鞋按参考图保持一致。人物尺度一致，固定相机和光线，完整全身，脚底有相同的地面基准。每个姿势独立，四周留空白。透明背景，没有场景、文字、格线或水印。精细皮肤和布料纹理，写实3D渲染效果。",
+      "outputHint": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00 as C:\\Users\\Lenovo\\.codex\\generated_images\\01a08e03-fd3a-7a10-aae8-5d5e5556cc00\\exec-9ce9a41a-10c3-462f-9bf3-1f1cefc348be.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  ]
+}

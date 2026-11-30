@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1360" viewBox="0 0 1920 1360" role="img" aria-labelledby="title desc">
+  <title id="title">LUMPA Focus Cube V2 annotated exploded assembly</title>
+  <desc id="desc">A labelled product render with concrete component specifications for the Focus Cube V2.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#071427" flood-opacity=".25"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7469"/></marker>
+    <style>
+      .heading { font: 700 40px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #f5f8ff; }
+      .sub { font: 22px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #b8c6dc; }
+      .box { fill: #f8fafc; stroke: #ff8578; stroke-width: 3; }
+      .num { font: 700 28px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ff685c; }
+      .label { font: 700 22px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #17233a; }
+      .detail { font: 18px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #46526a; }
+      .light { font: 700 22px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #f5f8ff; }
+      .line { fill: none; stroke: #ff8578; stroke-width: 4; marker-end: url(#arrow); }
+      .note { font: 18px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #dce6f4; }
+      .screen-copy { font: 700 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #cdd7e8; letter-spacing: 1px; }
+      .screen-time { font: 700 30px 'Segoe UI',sans-serif; fill: #fff7ec; letter-spacing: 1px; }
+    </style>
+  </defs>
+  <rect width="1920" height="1360" fill="#071427"/>
+  <rect x="46" y="25" width="1828" height="100" rx="22" fill="#10243d" stroke="#254364" stroke-width="2"/>
+  <text x="84" y="75" class="heading">LUMPA Focus Cube V2 · 写实结构爆炸图 / 零件标注</text>
+  <text x="84" y="109" class="sub">70 × 70 × 70 mm 商业化目标方案｜橙色标签为零件信息；“待锁定”表示不能伪造为已定料号。</text>
+  <image x="72" y="150" width="1776" height="884" xlink:href="05-realistic-exploded-v4.png" href="05-realistic-exploded-v4.png"/>
+  <!-- The front UI intentionally uses the same French-bulldog frame shipped by Lumpa.
+       The actual device must replace this frame whenever the desktop app changes pet. -->
+  <g aria-label="Desktop-pet synchronized screen example">
+    <rect x="144" y="414" width="232" height="274" rx="28" fill="#07101e" stroke="#1e2c41" stroke-width="3"/>
+    <circle cx="174" cy="443" r="6" fill="#66df9a"/>
+    <text x="189" y="449" class="screen-copy">DESKTOP PET</text>
+    <image x="189" y="458" width="142" height="142" style="image-rendering:pixelated" preserveAspectRatio="xMidYMid meet" xlink:href="../../../public/assets/pixel_companions_v5/frames/dog_french_fawn_idle_0.png" href="../../../public/assets/pixel_companions_v5/frames/dog_french_fawn_idle_0.png"/>
+    <line x1="170" y1="615" x2="350" y2="615" stroke="#27364c" stroke-width="2"/>
+    <text x="260" y="654" text-anchor="middle" class="screen-time">25:00</text>
+    <text x="260" y="677" text-anchor="middle" class="screen-copy" style="font-size:12px">SYNCED WITH LUMPA</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="154" width="350" height="142" rx="16" class="box"/>
+    <text x="70" y="193" class="num">01</text><text x="126" y="193" class="label">黑色 PC 前视窗</text>
+    <text x="70" y="229" class="detail">外观开窗：44 × 44 mm</text><text x="70" y="256" class="detail">黑色透光 PC + 背面遮光丝印</text><text x="70" y="283" class="detail">仅由边框受力，不压 LCD</text>
+    <path d="M398 226 L612 462" class="line"/>
+
+    <rect x="426" y="154" width="350" height="142" rx="16" class="box"/>
+    <text x="448" y="193" class="num">02</text><text x="504" y="193" class="label">前框与装饰圈</text>
+    <text x="448" y="229" class="detail">ABS 注塑前框 + 珊瑚色装饰圈</text><text x="448" y="256" class="detail">前后两片主壳；卡位承托屏幕</text><text x="448" y="283" class="detail">70 mm 外壳基线，非最终公差</text>
+    <path d="M600 296 L775 469" class="line"/>
+
+    <rect x="804" y="154" width="360" height="142" rx="16" class="box"/>
+    <text x="826" y="193" class="num">03</text><text x="882" y="193" class="label">IPS 显示模组</text>
+    <text x="826" y="229" class="detail">1.54 英寸 / 240 × 240 / ST7789</text><text x="826" y="256" class="detail">显示桌宠动画、倒计时与同步状态</text><text x="826" y="283" class="detail">FPC 朝下弯折；最终屏厂待锁定</text>
+    <path d="M970 296 L906 470" class="line"/>
+
+    <rect x="1192" y="154" width="360" height="142" rx="16" class="box"/>
+    <text x="1214" y="193" class="num">04</text><text x="1270" y="193" class="label">主控 / 姿态 / 电源 PCB</text>
+    <text x="1214" y="229" class="detail">45 × 45 mm 双层定制 PCBA</text><text x="1214" y="256" class="detail">ESP32-C3-MINI-1 + LIS2DH12TR</text><text x="1214" y="283" class="detail">USB-C 充电 / 3.3 V / BLE / SPI</text>
+    <path d="M1374 296 L1137 470" class="line"/>
+
+    <rect x="1580" y="154" width="292" height="142" rx="16" class="box"/>
+    <text x="1602" y="193" class="num">05</text><text x="1658" y="193" class="label">扬声器</text>
+    <text x="1602" y="229" class="detail">20 × 30 mm</text><text x="1602" y="256" class="detail">8 Ω / 1 W</text><text x="1602" y="283" class="detail">泡棉密封声腔</text>
+    <path d="M1645 296 L1214 470" class="line"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="1062" width="425" height="170" rx="16" class="box"/>
+    <text x="70" y="1102" class="num">06</text><text x="126" y="1102" class="label">受保护 LiPo 软包电池</text>
+    <text x="70" y="1138" class="detail">1000 mAh / 3.7 V；空间约 50 × 30 × 6 mm</text><text x="70" y="1166" class="detail">独立软垫仓 + PET 绝缘片；禁止螺钉压迫</text><text x="70" y="1194" class="detail">最终料号待供应商规格书、保护方案、UN38.3</text>
+    <path d="M340 1062 L1370 594" class="line"/>
+
+    <rect x="510" y="1062" width="425" height="170" rx="16" class="box"/>
+    <text x="532" y="1102" class="num">07</text><text x="588" y="1102" class="label">内部承载架与紧固件</text>
+    <text x="532" y="1138" class="detail">ABS 内部载架；定位 PCB、电池与声腔</text><text x="532" y="1166" class="detail">4 × M2 螺钉进入热熔铜柱</text><text x="532" y="1194" class="detail">4 个低矮硅胶脚垫，方便维修拆装</text>
+    <path d="M720 1062 L1535 620" class="line"/>
+
+    <rect x="972" y="1062" width="425" height="170" rx="16" class="box"/>
+    <text x="994" y="1102" class="num">08</text><text x="1050" y="1102" class="label">后壳、USB-C 与天线净空</text>
+    <text x="994" y="1138" class="detail">ABS 后壳；后侧居中 USB-C 5 V 输入</text><text x="994" y="1166" class="detail">ESP32 天线前方不得放电池、磁钢或金属件</text><text x="994" y="1194" class="detail">USB 开口与壳体留量需在 EVT 实物复核</text>
+    <path d="M1190 1062 L1660 548" class="line"/>
+
+    <rect x="1434" y="1062" width="438" height="170" rx="16" fill="#10243d" stroke="#416486" stroke-width="3"/>
+    <text x="1458" y="1104" class="light">图纸使用边界</text>
+    <text x="1458" y="1140" class="note">• 此图标注的是 V2 工程目标，不是 CAD / Gerber。</text>
+    <text x="1458" y="1168" class="note">• 已锁定的核心型号：ESP32-C3-MINI-1、LIS2DH12TR。</text>
+    <text x="1458" y="1196" class="note">• 屏幕、电池、连接器须完成 RFQ 后锁定料号。</text>
+  </g>
+  <text x="72" y="1295" class="note">文件用途：产品汇报与供应商 RFQ 沟通。打样前仍需完成结构 CAD、原理图、PCB、固件、装配验证和安全测试。</text>
+</svg>
