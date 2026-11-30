@@ -85,7 +85,7 @@ describe("Focus Companion Engine", () => {
   });
 
   it("provides a dedicated pixel animation pack for every companion model", () => {
-    expect(Object.keys(PET_ARCHETYPES)).toHaveLength(21);
+    expect(Object.keys(PET_ARCHETYPES)).toHaveLength(24);
     expect([...PIXEL_COMPANION_IDS].sort()).toEqual(
       Object.keys(PET_ARCHETYPES).sort(),
     );

@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Default permissions for the rabbit desktop pet window.",
-  "windows": ["main"],
+  "windows": ["main", "social", "friend-rail", "park-pet", "park-guest-*"],
   "permissions": [
     "core:default",
     "dialog:allow-open",

@@ -5759,3 +5759,5 @@ button, input, select, textarea, .world-action-btn, .floating-tool-button {
   pointer-events: auto !important;
   cursor: pointer !important;
 }
+
+img[src*="kobe_reference_v1"], img[src*="capy_reference_v2"] { image-rendering:auto; }
